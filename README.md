@@ -60,3 +60,7 @@ Installed as a plugin, the skill is namespaced as `/solr-on-kubernetes:solr-on-k
 ## Status
 
 Scripts are shellcheck-clean and tested against a stubbed `kubectl` and MCP server. The runbooks have **not** yet been run end to end against a real cluster; `evals/evals.json` lists the scenarios to validate on a `kind` cluster with the operator installed.
+
+## License
+
+Apache License 2.0 — see [LICENSE](LICENSE).
