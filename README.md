@@ -16,7 +16,46 @@ Field names and resource names were checked against the operator's CRDs and sour
 
 ## Install
 
-Copy or clone this repository into your host's skills directory, or package it with skill-creator's `package_skill.py` and install the resulting `.skill` file.
+This skill uses the open [Agent Skills](https://agentskills.io/specification) format (a folder with `SKILL.md`), which all major coding agents read. They just look in different folders.
+
+### One command, any agent (recommended)
+
+[`npx skills`](https://github.com/vercel-labs/skills) (Node 22.20+) detects the agents you have installed and links one copy into each agent's folder:
+
+```bash
+npx skills add adityamparikh/solr-on-kubernetes-skill -g
+```
+
+Drop `-g` to install into the current project only. Use `-a claude-code -a codex …` to choose agents, and `npx skills update` to pull new versions.
+
+### Manual install with git
+
+Codex, GitHub Copilot (CLI and cloud agent), Cursor, Gemini CLI, Junie, OpenCode, Goose, Amp, Cline, Roo Code and Devin Desktop read the shared `~/.agents/skills/` folder:
+
+```bash
+git clone https://github.com/adityamparikh/solr-on-kubernetes-skill ~/.agents/skills/solr-on-kubernetes
+```
+
+Claude Code and Kiro don't read `~/.agents/skills/`, so link the same copy into their folders:
+
+```bash
+mkdir -p ~/.claude/skills && ln -s ~/.agents/skills/solr-on-kubernetes ~/.claude/skills/solr-on-kubernetes
+```
+
+```bash
+mkdir -p ~/.kiro/skills && ln -s ~/.agents/skills/solr-on-kubernetes ~/.kiro/skills/solr-on-kubernetes
+```
+
+For a single project, clone into the project's `.agents/skills/solr-on-kubernetes` folder (or `.claude/skills/solr-on-kubernetes` for Claude Code). Update with `git -C ~/.agents/skills/solr-on-kubernetes pull`. Keep the folder named `solr-on-kubernetes`: VS Code Copilot, Cursor, Kiro, Cline and Roo Code require it to match the skill's `name`.
+
+### Claude Code plugin
+
+```text
+/plugin marketplace add adityamparikh/solr-on-kubernetes-skill
+/plugin install solr-on-kubernetes@solr-on-kubernetes
+```
+
+Installed as a plugin, the skill is namespaced as `/solr-on-kubernetes:solr-on-kubernetes`.
 
 ## Status
 

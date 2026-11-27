@@ -1,0 +1,19 @@
+{
+  "name": "solr-on-kubernetes",
+  "owner": {
+    "name": "Aditya Parikh",
+    "url": "https://github.com/adityamparikh"
+  },
+  "metadata": {
+    "description": "Agent skill for Solr Operator"
+  },
+  "plugins": [
+    {
+      "name": "solr-on-kubernetes",
+      "source": "./",
+      "description": "Agent skill for Solr Operator",
+      "homepage": "https://github.com/adityamparikh/solr-on-kubernetes-skill",
+      "repository": "https://github.com/adityamparikh/solr-on-kubernetes-skill"
+    }
+  ]
+}
